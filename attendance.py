@@ -37,19 +37,19 @@ def can_sit_exam(student: Student) -> bool:
     return calculate_percentage(student) >= MINIMUM_ATTENDANCE
 
 
+def _student_to_dict(student: Student) -> dict[str, str | int | float]:
+    return {
+        "student_id": student.student_id,
+        "name": student.name,
+        "total_classes": student.total_classes,
+        "attended_classes": student.attended_classes,
+        "percentage": calculate_percentage(student),
+    }
+
+
 def export_to_json(
     students: list[Student],
     writer: Callable[[str], None],
 ) -> None:
-    data = [
-        {
-            "student_id": student.student_id,
-            "name": student.name,
-            "total_classes": student.total_classes,
-            "attended_classes": student.attended_classes,
-            "percentage": calculate_percentage(student),
-        }
-        for student in students
-    ]
-
+    data = [_student_to_dict(student) for student in students]
     writer(json.dumps(data, indent=4))
