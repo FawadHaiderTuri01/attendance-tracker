@@ -46,3 +46,38 @@ def test_different_attendance(attended, total):
 def test_invalid_attendance():
     with pytest.raises(ValueError):
         Student("S108", "Ali", 40, 45)
+
+def test_empty_student_id():
+    with pytest.raises(ValueError):
+        Student("", "Ali", 40, 30)
+
+
+def test_empty_student_name():
+    with pytest.raises(ValueError):
+        Student("S109", "", 40, 30)
+
+
+def test_zero_total_classes():
+    with pytest.raises(ValueError):
+        Student("S110", "Ali", 0, 0)
+
+
+def test_negative_attendance():
+    with pytest.raises(ValueError):
+        Student("S111", "Ali", 40, -1)
+
+def test_export_to_json():
+    from attendance import export_to_json
+
+    student = Student("S112", "Ali", 40, 30)
+    saved_data = []
+
+    export_to_json([student], saved_data.append)
+
+    import json
+
+    result = json.loads(saved_data[0])
+
+    assert result[0]["student_id"] == "S112"
+    assert result[0]["name"] == "Ali"
+    assert result[0]["percentage"] == 75.0
